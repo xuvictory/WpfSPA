@@ -17,12 +17,12 @@ let lastQuery = '';
  */
 export function initSearch() {
   const input = document.getElementById('searchInput');
-  const overlay = document.getElementById('searchOverlay');
+  const dropdown = document.getElementById('searchDropdown');
   const panel = document.getElementById('searchPanel');
   const resultsEl = document.getElementById('searchResults');
   const countEl = document.getElementById('searchResultCount');
 
-  if (!input || !overlay || !resultsEl) return;
+  if (!input || !dropdown || !resultsEl) return;
 
   let debounceTimer;
 
@@ -51,7 +51,7 @@ export function initSearch() {
     }
 
     // 搜索结果键盘导航
-    if (overlay.classList.contains('open')) {
+    if (dropdown.classList.contains('open')) {
       const items = resultsEl.querySelectorAll('.search-result-item');
 
       if (e.key === 'ArrowDown') {
@@ -76,9 +76,10 @@ export function initSearch() {
     }
   });
 
-  // 点击遮罩关闭
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) closeSearch();
+  // 点击搜索区外部关闭
+  document.addEventListener('mousedown', (e) => {
+    if (!dropdown.classList.contains('open')) return;
+    if (!dropdown.contains(e.target)) closeSearch();
   });
 
   // 点击结果跳转
@@ -95,22 +96,31 @@ export function initSearch() {
   window.addEventListener('hashchange', closeSearch);
 
   function closeSearch() {
-    overlay.classList.remove('open');
+    dropdown.classList.remove('open');
     resultsEl.innerHTML = '';
     countEl.textContent = '';
     activeIdx = -1;
-    document.body.style.overflow = '';
   }
 
   function openSearch() {
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    dropdown.classList.add('open');
   }
 
   function updateActiveItem(items) {
     items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
-    if (items[activeIdx]) {
-      items[activeIdx].scrollIntoView({ block: 'nearest' });
+    const active = items[activeIdx];
+    if (!active) return;
+
+    // 仅滚动下拉面板内部，避免带动整个页面滚动
+    const body = resultsEl;
+    const itemTop = active.offsetTop - body.offsetTop;
+    const itemBottom = itemTop + active.offsetHeight;
+    const viewTop = body.scrollTop;
+    const viewBottom = viewTop + body.clientHeight;
+    if (itemTop < viewTop) {
+      body.scrollTop = itemTop;
+    } else if (itemBottom > viewBottom) {
+      body.scrollTop = itemBottom - body.clientHeight;
     }
   }
 

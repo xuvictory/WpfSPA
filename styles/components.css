@@ -355,35 +355,32 @@
   }
 }
 
-/* =================== 搜索面板 =================== */
+/* =================== 搜索下拉面板 =================== */
 
-.search-overlay {
+.search-dropdown {
   display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  z-index: 150;
-  align-items: flex-start;
-  justify-content: center;
-  padding-top: 120px;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 200;
 }
 
-.search-overlay.open {
-  display: flex;
+.search-dropdown.open {
+  display: block;
 }
 
 .search-panel {
-  width: 600px;
-  max-height: 520px;
+  width: 100%;
+  max-height: min(520px, calc(100vh - var(--topbar-height) - 32px));
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  animation: searchPanelIn 0.2s var(--ease-out);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+  animation: searchPanelIn 0.18s var(--ease-out);
 }
 
 @keyframes searchPanelIn {
@@ -690,13 +687,8 @@
 /* =================== 响应式调整 =================== */
 @media (max-width: 900px) {
   .search-panel {
-    width: calc(100vw - 32px);
-    max-height: 60vh;
-    margin: 0 16px;
-  }
-
-  .search-overlay {
-    padding-top: 80px;
+    width: 100%;
+    max-height: min(60vh, 420px);
   }
 
   .content-wrapper {

@@ -1,0 +1,62 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "回到首页" [ref=e4] [cursor=pointer]:
+        - /url: "#/"
+        - generic [ref=e10]: WPF上位机学习
+      - generic [ref=e11]:
+        - textbox "搜索知识点... (Ctrl+K)" [ref=e12]
+        - generic: Ctrl+K
+      - link "小 小乾 xq_Ai_2026@qq.com" [ref=e13] [cursor=pointer]:
+        - /url: mailto:xq_Ai_2026@qq.com
+        - generic [ref=e14]: 小
+        - generic [ref=e15]:
+          - generic [ref=e16]: 小乾
+          - generic [ref=e17]: xq_Ai_2026@qq.com
+  - generic [ref=e18]:
+    - complementary [ref=e19]:
+      - navigation [ref=e20]:
+        - generic [ref=e21]:
+          - button "0. 编程先导课" [ref=e22] [cursor=pointer]
+          - generic [ref=e30]:
+            - button "0.1 C# 基础速览" [ref=e32] [cursor=pointer]
+            - button "0.2 开发环境与项目结构" [ref=e37] [cursor=pointer]
+        - generic [ref=e41]:
+          - button "1. WPF 快速入门" [ref=e42] [cursor=pointer]
+          - generic [ref=e50]:
+            - button "1.1 认识 WPF" [ref=e52] [cursor=pointer]
+            - button "1.2 第一个 WPF 应用" [ref=e57] [cursor=pointer]
+            - button "1.3 应用程序生命周期" [ref=e62] [cursor=pointer]
+            - button "1.4 窗口 Window 详解" [ref=e67] [cursor=pointer]
+        - button "2. XAML 详解" [ref=e72] [cursor=pointer]
+        - button "3. 布局系统" [ref=e80] [cursor=pointer]
+        - button "4. 控件体系" [ref=e91] [cursor=pointer]
+        - button "5. WPF 核心概念" [ref=e99] [cursor=pointer]
+        - button "6. 图形与多媒体" [ref=e108] [cursor=pointer]
+        - button "7. MVVM 设计模式" [ref=e118] [cursor=pointer]
+        - button "8. 线程与异步" [ref=e129] [cursor=pointer]
+        - button "9. 上位机通信协议" [ref=e137] [cursor=pointer]
+        - button "10. 数据采集与处理" [ref=e145] [cursor=pointer]
+        - button "11. WPF 高级 UI 开发" [ref=e152] [cursor=pointer]
+        - button "12. 系统架构与设计模式" [ref=e161] [cursor=pointer]
+        - button "13. 性能优化与调试" [ref=e170] [cursor=pointer]
+        - button "14. 工业级实战项目" [ref=e178] [cursor=pointer]
+        - button "15. 部署与发布" [ref=e186] [cursor=pointer]
+        - button "16. 开源项目与学习资源" [ref=e195] [cursor=pointer]
+    - main [ref=e203]:
+      - generic [ref=e205]:
+        - generic [ref=e206]: WPF上位机 · 系统化学习平台
+        - heading "从零开始， 打造你的上位机开发能力" [level=1] [ref=e207]: 从零开始，打造你的上位机开发能力
+        - paragraph [ref=e208]: 涵盖 C# 基础、XAML、MVVM、串口通信、数据采集、工业级实战项目 16 大模块 · 500+ 知识点 · 十段式深度教学
+        - link "从第一章开始" [ref=e209] [cursor=pointer]:
+          - /url: "#/chapter/00-prelude/visual-studio-2022-安装与配置"
+        - generic [ref=e212]:
+          - generic [ref=e213]:
+            - generic [ref=e214]: 🎯
+            - generic [ref=e215]: 白话解读 + 官方定义
+          - generic [ref=e216]:
+            - generic [ref=e217]: 💻
+            - generic [ref=e218]: 完整示例 + 上手练习
+          - generic [ref=e219]:
+            - generic [ref=e220]: 🏆
+            - generic [ref=e221]: 踩坑指南 + 最佳实践

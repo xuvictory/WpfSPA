@@ -37,6 +37,19 @@
         </svg>
         <input type="text" id="searchInput" class="search-input" placeholder="搜索知识点... (Ctrl+K)" autocomplete="off" />
         <kbd class="search-hint">Ctrl+K</kbd>
+        <!-- 搜索结果下拉 -->
+        <div class="search-dropdown" id="searchDropdown">
+          <div class="search-panel" id="searchPanel">
+            <div class="search-panel-header">
+              <span class="search-panel-title">搜索结果</span>
+              <span class="search-result-count" id="searchResultCount"></span>
+            </div>
+            <div class="search-panel-body" id="searchResults"></div>
+            <div class="search-panel-footer">
+              <kbd>↑↓</kbd> 选择 &nbsp; <kbd>Enter</kbd> 跳转 &nbsp; <kbd>Esc</kbd> 关闭
+            </div>
+          </div>
+        </div>
       </div>
       <a href="mailto:xq_Ai_2026@qq.com" class="author-area" title="联系作者：小乾">
         <div class="author-avatar">小</div>
@@ -47,20 +60,6 @@
       </a>
     </div>
   </header>
-
-  <!-- 搜索浮层 -->
-  <div class="search-overlay" id="searchOverlay">
-    <div class="search-panel" id="searchPanel">
-      <div class="search-panel-header">
-        <span class="search-panel-title">搜索结果</span>
-        <span class="search-result-count" id="searchResultCount"></span>
-      </div>
-      <div class="search-panel-body" id="searchResults"></div>
-      <div class="search-panel-footer">
-        <kbd>↑↓</kbd> 选择 &nbsp; <kbd>Enter</kbd> 跳转 &nbsp; <kbd>Esc</kbd> 关闭
-      </div>
-    </div>
-  </div>
 
   <!-- 主体 -->
   <div class="app-layout" id="appLayout">
